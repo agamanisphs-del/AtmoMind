@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="default">
+  <div class="app-container">
+    <!-- Left Card: Weather Info -->
+    <div class="card weather-card">
+      <div class="card-header">
+        <h1>Weather AI</h1>
+        <button id="unitToggleBtn" class="unit-toggle" title="Switch °C / °F">°C</button>
+      </div>
+
+      <div class="search-bar">
+        <input
+          type="text"
+          id="cityInput"
+          placeholder="Enter city name (e.g., Kolkata)"
+        />
+        <button id="searchBtn">Search</button>
+        <button id="locationBtn" class="icon-btn" title="Use current location">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Recent Cities -->
+      <div id="recentCities" class="recent-cities hidden"></div>
+
+      <p id="errorMsg" class="error hidden"></p>
+
+      <div id="weatherDisplay" class="weather-display hidden">
+        <div class="location-header">
+          <div>
+            <h2 id="cityName">--</h2>
+            <p id="weatherDesc" class="weather-desc">--</p>
+          </div>
+          <div class="weather-icon-badge">
+            <img id="weatherIcon" src="" alt="Weather Icon" />
+          </div>
+        </div>
+
+        <div class="temp-row">
+          <span id="temperature">--°C</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-label">Humidity</span>
+            <span id="humidity" class="stat-value">--%</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Wind</span>
+            <span id="windSpeed" class="stat-value">-- km/h</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Feels Like</span>
+            <span id="feelsLike" class="stat-value">--°C</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Visibility</span>
+            <span id="visibility" class="stat-value">-- km</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Sunrise</span>
+            <span id="sunrise" class="stat-value">--:--</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Sunset</span>
+            <span id="sunset" class="stat-value">--:--</span>
+          </div>
+        </div>
+
+        <!-- Upcoming Forecast Strip -->
+        <div id="forecastSection" class="forecast-section hidden">
+          <span class="section-title">Upcoming Forecast</span>
+          <div id="forecastStrip" class="forecast-strip"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Card: AI Weather Assistant -->
+    <div class="card chat-card">
+      <div class="card-header">
+        <h1>AI Weather Assistant</h1>
+        <button id="clearChatBtn" class="secondary-btn" title="Clear chat">Clear</button>
+      </div>
+
+      <div id="chatBox" class="chat-box">
+        <div class="message bot">
+          Hi! Search for a city first, then ask me anything about the weather—like what to wear or if you need an umbrella.
+        </div>
+      </div>
+
+      <!-- Quick Prompt Chips -->
+      <div class="quick-prompts">
+        <button class="chip" data-prompt="What should I wear today?">What to wear?</button>
+        <button class="chip" data-prompt="Do I need an umbrella today?">Need an umbrella?</button>
+        <button class="chip" data-prompt="What is the best time to go out today?">Best time to go out?</button>
+        <button class="chip" data-prompt="What should I carry with me?">What to carry?</button>
+      </div>
+
+      <div class="chat-input-bar">
+        <input
+          type="text"
+          id="chatInput"
+          placeholder="Ask about the weather..."
+        />
+        <button id="sendChatBtn">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

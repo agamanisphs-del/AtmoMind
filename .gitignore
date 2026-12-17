@@ -1,0 +1,26 @@
+# Environment secrets
+.env
+backend/.env
+*.env
+!.env.example
+!backend/.env.example
+
+# Python cache & build files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env_venv/
+
+# Editor & OS files
+.vscode/
+.DS_Store
+Thumbs.db
